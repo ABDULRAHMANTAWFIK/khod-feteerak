@@ -46,15 +46,20 @@ nav{position:fixed;inset:0 0 auto 0;height:var(--nav-h);background:#fff;z-index:
 .stage{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--teal)}
 .layer{position:absolute;inset:0;overflow:hidden}
 #tealLayer{background:radial-gradient(120% 90% at 50% 45%,#12908d 0%,var(--teal) 55%,var(--teal-deep) 100%);z-index:0}
-#heroLayer{background:radial-gradient(90% 75% at 50% 42%,#ff8a1e 0%,#f4511b 45%,#e0330f 78%,#cf2a0c 100%);
+#heroLayer{background:radial-gradient(85% 72% at 50% 40%,#ffa02e 0%,#fb6218 38%,#ec3d12 68%,#d62e0d 100%);
   will-change:transform;z-index:1}
 .hero-inner{position:absolute;inset:0;will-change:transform,opacity}
 #heroCorners{position:absolute;inset:0;z-index:8;pointer-events:none;will-change:transform}
 #heroCta{pointer-events:auto}
 #drip{position:absolute;top:var(--nav-h);left:50%;width:min(76vw,980px);z-index:6;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
   transform:translateX(-50%);transform-origin:top center;pointer-events:none;
   filter:drop-shadow(0 10px 14px rgba(120,30,0,.25))}
-#heroMan{position:absolute;left:50%;bottom:6svh;height:min(72svh,760px);z-index:3;
+#heroMan{position:absolute;left:50%;bottom:6svh;height:min(72svh,760px);z-index:3;filter:saturate(1.06) contrast(1.03) drop-shadow(0 18px 28px rgba(120,30,0,.35));
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(180deg,#000 90%,transparent 99%);
+  -webkit-mask-composite:source-in;mask-composite:intersect;
+  mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(180deg,#000 90%,transparent 99%);
   transform:translateX(-50%);pointer-events:none}
 #heroGlow{position:absolute;left:50%;top:40%;width:78vmin;height:78vmin;z-index:2;
   transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
@@ -62,7 +67,29 @@ nav{position:fixed;inset:0 0 auto 0;height:var(--nav-h);background:#fff;z-index:
 #heroTitle{position:absolute;left:50%;bottom:9svh;z-index:7;white-space:nowrap;
   font-family:'Lalezar';font-size:23.5vw;line-height:.95;color:#fff;
   transform:translateX(-50%) rotate(-1.6deg);text-shadow:0 10px 0 rgba(160,30,0,.18);pointer-events:none}
-@media(min-width:1100px){#heroTitle{font-size:min(23.5vw,300px)}}
+@media(min-width:761px){
+  #heroTitle{font-size:min(16.5vw,238px);bottom:12.5svh}
+  #heroMan{height:min(64svh,620px);bottom:13svh}
+  #drip{width:min(56vw,800px)}
+  #sideFeteer{width:min(42vw,560px)}
+  #bubble{top:21svh;right:6vw;font-size:18px;max-width:360px;white-space:nowrap;text-align:center}
+  #story{max-width:300px;font-size:20px}
+  #builderTitle{font-size:min(5.4vw,72px)}
+  #instructions{max-width:330px;font-size:18px}
+  .bowl .bowl-img{width:clamp(56px,6.4vw,92px);height:clamp(56px,6.4vw,92px)}
+  .bowl .bowl-label{font-size:13px}
+  #billNum{font-size:min(6.4vw,92px)}
+  #counterNum{font-size:min(5vw,70px)}
+  #footName{font-size:min(25vw,380px)}
+}
+@media(min-width:1600px){
+  #heroTitle{font-size:264px}
+  #heroMan{height:min(68svh,700px)}
+  #drip{width:880px}
+  #bubble{right:8vw}
+  #story{left:5vw}
+  #badge100{left:5vw}#heroCta{right:5vw}
+}
 #bubble{position:absolute;z-index:8;top:23svh;right:5.5vw;background:#fff;color:var(--ink);
   font-weight:900;font-size:clamp(15px,2.2vw,26px);padding:.75em 1.15em;
   border-radius:52% 48% 55% 45%/68% 72% 28% 32%;
@@ -86,10 +113,12 @@ nav{position:fixed;inset:0 0 auto 0;height:var(--nav-h);background:#fff;z-index:
   transform:translate(-50%,-50%);filter:drop-shadow(0 30px 34px rgba(110,30,0,.4))}
 #morph{position:absolute;left:50%;top:50%;z-index:5;pointer-events:none;will-change:transform;opacity:0}
 #morph .m-img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
-#morphOval{width:100%;filter:drop-shadow(0 24px 30px rgba(90,25,0,.35))}
+#morphOval{width:100%;filter:drop-shadow(0 24px 30px rgba(90,25,0,.35));
+  -webkit-mask-image:radial-gradient(ellipse 88% 98% at 50% 46%,#000 66%,transparent 86%);
+  mask-image:radial-gradient(ellipse 88% 98% at 50% 46%,#000 66%,transparent 86%)}
 #morphCircle{width:100%;aspect-ratio:1;border-radius:50%;object-fit:cover;opacity:0;
   box-shadow:0 30px 50px rgba(0,40,40,.45)}
-.crumb{position:absolute;z-index:4;border-radius:50%;pointer-events:none;opacity:.9;
+.crumb{position:absolute;z-index:4;border-radius:50%;pointer-events:none;opacity:.75;
   animation:floaty 5s ease-in-out infinite alternate}
 @keyframes floaty{from{transform:translateY(-8px) rotate(-8deg)}to{transform:translateY(10px) rotate(14deg)}}
 .rain-piece{position:absolute;z-index:9;border-radius:50%;pointer-events:none;will-change:transform,opacity}
@@ -108,7 +137,7 @@ nav{position:fixed;inset:0 0 auto 0;height:var(--nav-h);background:#fff;z-index:
   font-size:clamp(15px,2vw,23px);display:flex;align-items:center;gap:.4em;transition:all .2s}
 #toggle button img{width:1.25em;height:1.25em;border-radius:50%;object-fit:cover}
 #toggle button.active{background:#fff;color:var(--brown);box-shadow:0 4px 12px rgba(0,0,0,.2)}
-#ring{position:absolute;left:50%;top:56.5%;width:0;height:0;z-index:11}
+#ring{position:absolute;left:50%;top:57%;width:0;height:0;z-index:11}
 .bowl{position:absolute;transform:translate(-50%,-50%) scale(0);pointer-events:auto;background:none;
   text-align:center;will-change:transform}
 .bowl .bowl-img{width:clamp(52px,7.2vw,104px);height:clamp(52px,7.2vw,104px);
@@ -122,12 +151,12 @@ nav{position:fixed;inset:0 0 auto 0;height:var(--nav-h);background:#fff;z-index:
 .bowl.selected .bowl-img{border:5px solid #e23b2e;transform:scale(1.1);
   box-shadow:0 0 0 4px rgba(255,196,46,.85),0 18px 30px rgba(0,45,45,.45)}
 .bowl.selected .bowl-label{background:var(--yellow)}
-#baseWrap{position:absolute;left:50%;top:56.5%;z-index:10;transform:translate(-50%,-50%) scale(.6);
+#baseWrap{position:absolute;left:50%;top:57%;z-index:10;transform:translate(-50%,-50%) scale(.6);
   border-radius:50%;pointer-events:none;opacity:0}
 #baseImg{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;
   box-shadow:0 34px 56px rgba(0,40,40,.5)}
 #toppings{position:absolute;inset:0;border-radius:50%;overflow:hidden}
-.topping{position:absolute;border-radius:50%;transform:translate(-50%,-50%);
+.topping{position:absolute;border-radius:47% 53% 55% 45%/52% 46% 54% 48%;opacity:.94;transform:translate(-50%,-50%);
   filter:drop-shadow(0 3px 4px rgba(80,40,0,.35))}
 #billBox{left:3.5vw;bottom:3.2svh;text-align:right}
 #billBox .bill-label{font-weight:900;font-size:clamp(14px,1.8vw,21px)}
@@ -142,7 +171,7 @@ nav{position:fixed;inset:0 0 auto 0;height:var(--nav-h);background:#fff;z-index:
 #takeBtn:hover{transform:translateY(-3px) scale(1.04)}
 #counterBox{right:3.5vw;bottom:4.5svh;text-align:center;line-height:1.15}
 #counterBox .c-label{font-weight:900;font-size:clamp(13px,1.7vw,20px)}
-#counterNum{font-family:'Lalezar';font-size:clamp(40px,6vw,80px);text-shadow:0 6px 0 rgba(0,60,60,.2);direction:ltr;display:flex;justify-content:center;gap:.16em}
+#counterNum{font-family:'Lalezar';font-size:clamp(40px,6vw,80px);text-shadow:0 6px 0 rgba(0,60,60,.2);direction:rtl;display:flex;justify-content:center;gap:.16em}
 @media(max-width:760px){
   #builderTitle{font-size:30px;top:calc(var(--nav-h) + 8px)}
   #instructions{max-width:34vw;font-size:11px;top:calc(var(--nav-h) + 8px);line-height:1.65}
@@ -152,7 +181,7 @@ nav{position:fixed;inset:0 0 auto 0;height:var(--nav-h);background:#fff;z-index:
   .bowl .bowl-label{font-size:9px;padding:.1em .45em;margin-top:3px}
   #billNum{font-size:46px}#counterNum{font-size:34px}#takeBtn{font-size:16px}
   #story{max-width:38vw;font-size:12px;top:calc(var(--nav-h) + 9svh)}
-  #bubble{top:19svh;right:6vw;font-size:14px}
+  #bubble{top:17.5svh;right:4vw;font-size:13px;max-width:64vw;text-align:center}
   #heroMan{height:62svh;bottom:10svh}
   #drip{width:92vw}
   #sideFeteer{width:82vw}
@@ -205,9 +234,9 @@ footer{background:var(--cream);color:var(--ink);position:relative;overflow:hidde
 #footName{position:relative;text-align:center;font-family:'Lalezar';color:#d63a2a;
   font-size:21.5vw;line-height:.92;white-space:nowrap;margin-top:26px;
   transform:translateY(16%);user-select:none}
-#footSlice{position:absolute;width:.42em;height:.42em;object-fit:cover;
+#footSlice{position:absolute;width:.24em;height:.24em;object-fit:cover;
   clip-path:polygon(50% 100%,0 0,100% 0);transform:rotate(14deg)}
-@media(max-width:760px){.foot-top{flex-direction:column}.foot-cols{gap:36px}}
+@media(max-width:760px){.foot-top{flex-direction:column}.foot-cols{gap:36px}#footName{font-size:27vw}}
 </style>
 
 <nav>
@@ -233,7 +262,7 @@ footer{background:var(--cream);color:var(--ink);position:relative;overflow:hidde
         <div id="heroGlow"></div>
         <img id="drip" src="assets/cheese-drip.webp" alt="">
         <img id="sideFeteer" src="assets/feteer-side-cut.webp" alt="فطيرة مشلتت بسمنة بلدي">
-        <img id="heroMan" src="assets/hero-man-blend.webp" alt="صاحب خد فطيرك">
+        <img id="heroMan" src="assets/hero-man-cut.webp" alt="صاحب خد فطيرك">
         <div id="bubble">سلسلة مطاعم خد فطيرك<span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span></div>
         <p id="story">فكرة المشروع اللي جات<br>ليا يوم جمعة في 2008<br>بقت أحلى براند فطير</p>
       </div>
@@ -246,7 +275,7 @@ footer{background:var(--cream);color:var(--ink);position:relative;overflow:hidde
 
     <!-- morphing feteer: hero oval -> builder circle -->
     <div id="morph">
-      <img class="m-img" id="morphOval" src="assets/feteer-hero-cut.webp" alt="">
+      <img class="m-img" id="morphOval" src="assets/feteer-hero-oval.webp" alt="">
       <img class="m-img" id="morphCircle" src="assets/feteer-base.webp" alt="">
     </div>
 
@@ -350,7 +379,7 @@ ING.forEach((ing,i)=>{
   b.innerHTML=`<img class="bowl-img" src="assets/ing/${ing.id}.webp" alt="${ing.name}">
                <span class="bowl-label">${ing.name} · ${ing.price}</span>`;
   b.addEventListener('click',()=>toggleIng(ing,b));
-  ring.appendChild(b);ing.el=b;ing.idx=i;
+  b.style.zIndex=String(i<=7?40-i:20+i);ring.appendChild(b);ing.el=b;ing.idx=i;
 });
 
 /* ---------- layout metrics ---------- */
@@ -358,9 +387,9 @@ let VW=innerWidth,VH=innerHeight;
 function metrics(){
   VW=innerWidth;VH=innerHeight;
   const mobile=VW<=760;
-  const ringD=mobile?Math.min(VW*0.82,VH*0.50):Math.min(VW*0.48,VH*0.62);
-  const baseD=mobile?Math.min(VW*0.52,VH*0.34):Math.min(VW*0.30,VH*0.55);
-  return{mobile,ringR:ringD/2,baseD,cy:VH*(mobile?0.56:0.565)};
+  const ringD=mobile?Math.min(VW*0.82,VH*0.50):Math.min(VW*0.47,VH*0.68);
+  const baseD=mobile?Math.min(VW*0.52,VH*0.34):Math.min(VW*0.295,VH*0.54);
+  return{mobile,ringR:ringD/2,baseD,cy:VH*(mobile?0.56:0.57)};
 }
 function layoutRing(){
   const m=metrics();
@@ -370,7 +399,7 @@ function layoutRing(){
     ing.el.style.top=(-Math.cos(a)*m.ringR)+'px';
     const sx=Math.sin(a);
     ing.el.querySelector('.bowl-label').style.transform=
-      sx>0.6?'translateX(-18px)':sx<-0.6?'translateX(18px)':'';
+      sx>0.6?'translateX(-12px)':sx<-0.6?'translateX(12px)':'';
   });
   const bw=$('#baseWrap');
   bw.style.width=m.baseD+'px';bw.style.height=m.baseD+'px';
@@ -388,7 +417,7 @@ function makeCrumbs(layer,n,area){
     let cx,cy,tries=0;
     const blocked=(x,y)=>area.avoid&&(
       (x>20&&x<80&&y>18&&y<80)||           /* head + face + torso */
-      (x<21&&y>30&&y<64)||(x>79&&y>30&&y<64)); /* raised hands */
+      (x<21&&y>30&&y<64)||(x>79&&y>30&&y<64)||(x<27&&y<36)||(x>64&&y<42)); /* hands + text zones */
     do{cx=area.x+Math.random()*area.w;cy=area.y+Math.random()*area.h;tries++}
     while(blocked(cx,cy)&&tries<40);
     if(blocked(cx,cy)){cx=Math.random()<.5?4+Math.random()*8:88+Math.random()*8;cy=16+Math.random()*12}
@@ -481,7 +510,7 @@ function applyScroll(p){
   /* morph feteer: oval clipped at hero bottom -> circle center -> builder size */
   const rise=easeIO(seg(p,.04,.42));
   const shrink=easeIO(seg(p,.60,.92));
-  const ovalW=m.mobile?VW*1.06:Math.min(VW*.60,860);
+  const ovalW=m.mobile?VW*1.06:Math.min(VW*.47,700);
   const loneD=m.mobile?Math.min(VW*.72,VH*.46):Math.min(VW*.42,VH*.66);
   const startY=VH*.97,centerY=m.cy;
   const y=lerp(startY,centerY,rise);
@@ -489,7 +518,7 @@ function applyScroll(p){
   morph.style.width=w+'px';morph.style.height=w+'px';
   morph.style.transform=`translate(-50%,-50%) translateY(${y-VH/2}px)`;
   morph.style.opacity=(p<.015&&!entranceDone)?'0':'1';
-  const cross=seg(p,.26,.46);
+  const cross=seg(p,.34,.45);
   morphOval.style.opacity=String(1-cross);
   morphCircle.style.opacity=String(cross);
   /* builder base takes over from morph circle at the end */
@@ -553,12 +582,12 @@ function flyToppings(ing,bowlEl){
   const from=bowlEl.querySelector('.bowl-img').getBoundingClientRect();
   const baseR=baseWrap.getBoundingClientRect();
   const layer=$('#toppings');
-  const count=7;
+  const count=9;
   for(let i=0;i<count;i++){
     /* landing point inside feteer (denser toward center) */
     const ang=Math.random()*Math.PI*2,rad=Math.sqrt(Math.random())*.40;
     const lx=50+Math.cos(ang)*rad*100,ly=50+Math.sin(ang)*rad*100;
-    const size=15+Math.random()*11; /* % of base */
+    const size=11+Math.random()*8; /* % of base */
     const piece=document.createElement('img');
     piece.className='topping';piece.alt='';piece.dataset.ing=ing.id;
     piece.src=`assets/pieces/${ing.id}-${i%3}.webp`;
@@ -656,8 +685,8 @@ function positionSlice(){
   cv.font=fs+'px Lalezar';
   const tw=cv.measureText('خد فطيرك').width;
   const startX=(name.offsetWidth-tw)/2;
-  slice.style.left=(startX+tw*0.845)+'px';
-  slice.style.top=(fs*0.02)+'px';
+  slice.style.left=(startX+tw*0.795)+'px';
+  slice.style.top=(fs*0.05)+'px';
 }
 
 /* ---------- init ---------- */
