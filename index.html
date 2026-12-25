@@ -45,9 +45,9 @@ nav{position:fixed;inset:0 0 auto 0;height:var(--nav-h);background:#fff;z-index:
 #stageWrap{height:340svh;position:relative}
 .stage{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--teal)}
 .layer{position:absolute;inset:0;overflow:hidden}
-#tealLayer{background:radial-gradient(120% 90% at 50% 45%,#12908d 0%,var(--teal) 55%,var(--teal-deep) 100%)}
+#tealLayer{background:radial-gradient(120% 90% at 50% 45%,#12908d 0%,var(--teal) 55%,var(--teal-deep) 100%);z-index:0}
 #heroLayer{background:radial-gradient(90% 75% at 50% 42%,#ff8a1e 0%,#f4511b 45%,#e0330f 78%,#cf2a0c 100%);
-  will-change:transform}
+  will-change:transform;z-index:1}
 .hero-inner{position:absolute;inset:0;will-change:transform,opacity}
 #heroCorners{position:absolute;inset:0;z-index:8;pointer-events:none;will-change:transform}
 #heroCta{pointer-events:auto}
@@ -63,9 +63,11 @@ nav{position:fixed;inset:0 0 auto 0;height:var(--nav-h);background:#fff;z-index:
   font-family:'Lalezar';font-size:23.5vw;line-height:.95;color:#fff;
   transform:translateX(-50%) rotate(-1.6deg);text-shadow:0 10px 0 rgba(160,30,0,.18);pointer-events:none}
 @media(min-width:1100px){#heroTitle{font-size:min(23.5vw,300px)}}
-#bubble{position:absolute;z-index:8;top:23svh;right:4vw;background:#fff;color:var(--ink);
-  font-weight:900;font-size:clamp(15px,2.2vw,26px);padding:.7em 1.1em;
-  border-radius:48% 52% 55% 45%/62% 60% 40% 38%;box-shadow:0 12px 26px rgba(120,30,0,.28);
+#bubble{position:absolute;z-index:8;top:23svh;right:5.5vw;background:#fff;color:var(--ink);
+  font-weight:900;font-size:clamp(15px,2.2vw,26px);padding:.75em 1.15em;
+  border-radius:52% 48% 55% 45%/68% 72% 28% 32%;
+  box-shadow:-22px -14px 0 6px #fff,14px -18px 0 4px #fff,18px 14px 0 2px #fff,-24px 12px 0 3px #fff,-2px -22px 0 0 #fff,26px -4px 0 -2px #fff;
+  filter:drop-shadow(0 12px 16px rgba(120,30,0,.28));
   transform:rotate(3deg)}
 #bubble .dot{position:absolute;background:#fff;border-radius:50%;box-shadow:0 6px 14px rgba(120,30,0,.2)}
 #bubble .d1{width:26px;height:26px;left:-16px;bottom:-24px}
@@ -140,17 +142,17 @@ nav{position:fixed;inset:0 0 auto 0;height:var(--nav-h);background:#fff;z-index:
 #takeBtn:hover{transform:translateY(-3px) scale(1.04)}
 #counterBox{right:3.5vw;bottom:4.5svh;text-align:center;line-height:1.15}
 #counterBox .c-label{font-weight:900;font-size:clamp(13px,1.7vw,20px)}
-#counterNum{font-family:'Lalezar';font-size:clamp(40px,6vw,80px);text-shadow:0 6px 0 rgba(0,60,60,.2)}
+#counterNum{font-family:'Lalezar';font-size:clamp(40px,6vw,80px);text-shadow:0 6px 0 rgba(0,60,60,.2);direction:ltr;display:flex;justify-content:center;gap:.16em}
 @media(max-width:760px){
   #builderTitle{font-size:30px;top:calc(var(--nav-h) + 8px)}
   #instructions{max-width:34vw;font-size:11px;top:calc(var(--nav-h) + 8px);line-height:1.65}
   #toggle{top:calc(var(--nav-h) + 98px)}
   #toggle button{font-size:15px;padding:.4em .95em}
   .bowl .bowl-img{width:12.5vw;height:12.5vw}
-  .bowl .bowl-label{font-size:9.5px;padding:.1em .5em;margin-top:3px}
+  .bowl .bowl-label{font-size:9px;padding:.1em .45em;margin-top:3px}
   #billNum{font-size:46px}#counterNum{font-size:34px}#takeBtn{font-size:16px}
   #story{max-width:38vw;font-size:12px;top:calc(var(--nav-h) + 9svh)}
-  #bubble{top:19svh;right:3vw;font-size:14px}
+  #bubble{top:19svh;right:6vw;font-size:14px}
   #heroMan{height:62svh;bottom:10svh}
   #drip{width:92vw}
   #sideFeteer{width:82vw}
@@ -167,9 +169,9 @@ nav{position:fixed;inset:0 0 auto 0;height:var(--nav-h);background:#fff;z-index:
   border-radius:34px;padding:38px 34px 30px;box-shadow:0 40px 80px rgba(0,40,40,.5);
   transform:scale(.7) translateY(40px);opacity:0;transition:transform .45s cubic-bezier(.2,1.6,.4,1),opacity .3s}
 #modalBack.open #modalCard{transform:scale(1) translateY(0);opacity:1}
-#modalImg{position:absolute;top:-40px;left:-16px;width:104px;height:104px;border-radius:50%;
+#modalImg{position:absolute;top:-34px;left:-12px;width:86px;height:86px;border-radius:50%;
   object-fit:cover;border:6px solid var(--card);box-shadow:0 18px 34px rgba(90,50,0,.35);transform:rotate(-8deg)}
-#modalCard h2{font-family:'Lalezar';font-size:clamp(30px,7.4vw,46px);padding-left:64px;color:var(--red);line-height:1.1;margin-bottom:14px}
+#modalCard h2{font-family:'Lalezar';font-size:clamp(21px,5.5vw,36px);padding-left:72px;padding-right:40px;white-space:nowrap;color:var(--red);line-height:1.1;margin-bottom:14px}
 .m-line{display:flex;justify-content:space-between;align-items:center;gap:14px;
   padding:11px 2px;border-bottom:2px dashed #ecd9bd;font-weight:700;font-size:16px;
   opacity:0;transform:translateY(12px)}
@@ -265,7 +267,7 @@ footer{background:var(--cream);color:var(--ink);position:relative;overflow:hidde
       </div>
       <div class="corner" id="counterBox">
         <div class="c-label" id="counterLabel">جوه الفطيرة</div>
-        <div id="counterNum"><span id="cNow">1</span> من 14</div>
+        <div id="counterNum"><span id="cNow">1</span><span>من</span><span>14</span></div>
       </div>
     </div>
   </div>
@@ -356,7 +358,7 @@ let VW=innerWidth,VH=innerHeight;
 function metrics(){
   VW=innerWidth;VH=innerHeight;
   const mobile=VW<=760;
-  const ringD=mobile?Math.min(VW*0.86,VH*0.50):Math.min(VW*0.48,VH*0.62);
+  const ringD=mobile?Math.min(VW*0.82,VH*0.50):Math.min(VW*0.48,VH*0.62);
   const baseD=mobile?Math.min(VW*0.52,VH*0.34):Math.min(VW*0.30,VH*0.55);
   return{mobile,ringR:ringD/2,baseD,cy:VH*(mobile?0.56:0.565)};
 }
@@ -366,6 +368,9 @@ function layoutRing(){
     const a=(i/14)*Math.PI*2; /* 0 = top, clockwise */
     ing.el.style.left=(Math.sin(a)*m.ringR)+'px';
     ing.el.style.top=(-Math.cos(a)*m.ringR)+'px';
+    const sx=Math.sin(a);
+    ing.el.querySelector('.bowl-label').style.transform=
+      sx>0.6?'translateX(-18px)':sx<-0.6?'translateX(18px)':'';
   });
   const bw=$('#baseWrap');
   bw.style.width=m.baseD+'px';bw.style.height=m.baseD+'px';
@@ -381,8 +386,12 @@ function makeCrumbs(layer,n,area){
     const s=10+Math.random()*20;
     im.style.width=s+'px';im.style.height=s+'px';
     let cx,cy,tries=0;
+    const blocked=(x,y)=>area.avoid&&(
+      (x>20&&x<80&&y>18&&y<80)||           /* head + face + torso */
+      (x<21&&y>30&&y<64)||(x>79&&y>30&&y<64)); /* raised hands */
     do{cx=area.x+Math.random()*area.w;cy=area.y+Math.random()*area.h;tries++}
-    while(area.avoid&&cx>30&&cx<70&&cy>24&&cy<68&&tries<12);
+    while(blocked(cx,cy)&&tries<40);
+    if(blocked(cx,cy)){cx=Math.random()<.5?4+Math.random()*8:88+Math.random()*8;cy=16+Math.random()*12}
     im.style.left=cx+'%';im.style.top=cy+'%';
     im.style.animationDelay=(-Math.random()*5)+'s';
     im.style.animationDuration=(4+Math.random()*3.5)+'s';
